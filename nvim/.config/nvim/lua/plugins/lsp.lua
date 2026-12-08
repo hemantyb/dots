@@ -1,11 +1,8 @@
 local servers = {
-	"harper_ls",
 	"lua_ls",
+	"harper_ls",
 	"ruff",
 	"ty",
-	"bashls",
-	"zls",
-	"clangd",
 }
 
 vim.lsp.enable(servers)
