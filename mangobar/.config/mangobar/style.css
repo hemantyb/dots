@@ -25,7 +25,7 @@
     background-color: #504945;
     padding: 0px 10px;
     margin: 5px 1px;
-    border-radius: 9px;
+    border-radius: 0px;
 }
 
 #bar {
@@ -146,7 +146,7 @@
 menu {
     background-color: #201B14;
     border-color: #ebdbb2;
-    border-radius: 10px;
+    border-radius: 0px;
     font-size: 14px;
 }
 menuitem {
