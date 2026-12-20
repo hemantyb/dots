@@ -1,0 +1,29 @@
+<labwc_config>
+  <core>
+  </core>
+  <theme>
+    <name>labAdwaita-dark</name>
+    <dropShadows>yes</dropShadows>
+  </theme>
+  <keyboard>
+    <default />
+    <keybind key="W-Space">
+      <action name="Execute" command="fuzzel" />
+    </keybind>
+    <keybind key="W-m">
+      <action name="Execute" command="/home/eman/.config/fuzzel/fuzzel-powermenu.sh" />
+    </keybind>
+  </keyboard>
+  <desktops number="3" />
+  <keyboard>
+    <keybind key="W-1">
+      <action name="GoToDesktop" to="1" />
+    </keybind>
+    <keybind key="W-Right">
+      <action name="GoToDesktop" to="right" />
+    </keybind>
+    <keybind key="W-Left">
+      <action name="GoToDesktop" to="left" />
+    </keybind>
+  </keyboard>
+</labwc_config>
