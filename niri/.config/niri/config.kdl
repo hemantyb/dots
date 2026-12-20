@@ -1,9 +1,6 @@
 prefer-no-csd
 input {
     keyboard {
-        xkb {
-            options "caps:swapescape"
-        }
         numlock
     }
     touchpad {
@@ -30,7 +27,7 @@ layout {
         urgent-color "#9b0000"
     }
     border {
-        width 3
+        width 2
         active-color "#b153a7ff"
         inactive-color "#505050"
         urgent-color "#9b0000"
@@ -46,6 +43,8 @@ layout {
 spawn-at-startup "waybar"
 spawn-sh-at-startup "swaybg -i ~/wallpapers/wallpaper.jpg"
 spawn-sh-at-startup "wlsunset -S 06:00 -s 17:00 -T 6500 -t 4000"
+spawn-sh-at-startup "swayidle -w timeout 300 'swaylock -f' timeout 600 'mmsg dispatch sleep_monitor all' resume 'mmsg dispatch wakeup_monitor all' before-sleep 'swaylock -f'"
+
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 window-rule {
     match app-id="firefox$" title="^Picture-in-Picture$"
@@ -100,17 +99,17 @@ hotkey-overlay {
     skip-at-startup
 }
 binds {
-    Mod+D {
+    Mod+Space {
         spawn "fuzzel"
     }
     Mod+M {
-        spawn "wlogout"
+        spawn "/home/eman/.config/fuzzel/fuzzel-powermenu.sh"
     }
     Mod+Shift+Slash {
         show-hotkey-overlay
     }
-    Mod+T hotkey-overlay-title="Open a Terminal: ghostty" {
-        spawn "alacritty"
+    Mod+T hotkey-overlay-title="Open a Terminal: kitty" {
+        spawn "kitty"
     }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" {
         spawn "swaylock"
