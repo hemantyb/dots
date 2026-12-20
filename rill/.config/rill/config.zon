@@ -1,0 +1,234 @@
+.{
+    .gaps = .{
+        // Gap between windows in a stack
+        .in_stack = 9,
+        // Gap between stacks along the scrolling direction
+        .scrolling = 9,
+        // Gap between stacks and output edges
+        .margin = 9,
+    },
+
+    .border = .{
+        .width = 2,
+        .focused_color = .{ .r = 140, .g = 77, .b = 169, .a = 1.0 },
+        .unfocused_color = .{ .r = 160, .g = 160, .b = 160, .a = 1.0 },
+    },
+
+    // Duration of animations, in milliseconds
+    .animation_duration = 200,
+
+    // Disable client side decorations
+    .no_csd = true,
+
+    // Theme and size of cursor (set it to null to use default cursor)
+    .cursor = null,
+
+    // Proportion a stack takes when it's spawned
+    .default_stack_proportion = 0.5,
+
+    // Center the focused stack (never, always, single)
+    .center_focused_stack = .never,
+
+    // Enable dynamic workspaces
+    .dynamic_workspaces = false,
+    // Number of workspaces (ignored if dynamic workspaces are enabled)
+    .workspace_count = 5,
+
+    .spawn_at_startup = .{
+        .{ "waybar" },
+        .{ "swaybg", "-i", "/home/eman/wallpapers/wallpaper.jpg", "-m", "fill" },
+    },
+
+
+    .keybindings = .{
+        .{ .key = "q", .modifiers = .{ .mod4 = true }, .action = .close_window },
+        .{ .key = "f", .modifiers = .{ .mod4 = true }, .action = .toggle_maximize },
+        .{ .key = "f", .modifiers = .{ .mod4 = true, .shift = true }, .action = .toggle_fullscreen },
+
+        // Adjust a stack's proportion
+        .{
+            .key = "minus",
+            .modifiers = .{ .mod4 = true },
+            .action = .{ .adjust_stack_proportion = -0.1 },
+        },
+        .{
+            .key = "equal",
+            .modifiers = .{ .mod4 = true },
+            .action = .{ .adjust_stack_proportion = 0.1 },
+        },
+
+        // Toggle scrolling direction of current output
+        .{ .key = "x", .modifiers = .{ .mod4 = true }, .action = .toggle_output_direction },
+
+        // Toggle floating mode for current workspace
+        .{ .key = "v", .modifiers = .{ .mod4 = true, .shift = true }, .action = .toggle_workspace_floating },
+
+        .{ .key = "Escape", .modifiers = .{ .mod4 = true }, .action = .exit },
+        .{ .key = "r", .modifiers = .{ .mod4 = true }, .action = .reload_config },
+
+        // Focus stack/workspace/output in the given direction
+        .{
+            .key = "Left",
+            .modifiers = .{ .mod4 = true },
+            .action = .{ .focus = .left },
+        },
+        .{
+            .key = "Right",
+            .modifiers = .{ .mod4 = true },
+            .action = .{ .focus = .right },
+        },
+        .{
+            .key = "Up",
+            .modifiers = .{ .mod4 = true },
+            .action = .{ .focus = .up },
+        },
+        .{
+            .key = "Down",
+            .modifiers = .{ .mod4 = true },
+            .action = .{ .focus = .down },
+        },
+
+        // Move the focused stack in the given direction
+        .{
+            .key = "Left",
+            .modifiers = .{ .mod4 = true, .shift = true },
+            .action = .{ .move_stack = .left },
+        },
+        .{
+            .key = "Right",
+            .modifiers = .{ .mod4 = true, .shift = true },
+            .action = .{ .move_stack = .right },
+        },
+        .{
+            .key = "Up",
+            .modifiers = .{ .mod4 = true, .shift = true },
+            .action = .{ .move_stack = .up },
+        },
+        .{
+            .key = "Down",
+            .modifiers = .{ .mod4 = true, .shift = true },
+            .action = .{ .move_stack = .down },
+        },
+
+        // Move window between stacks
+        .{
+            .key = "bracketleft",
+            .modifiers = .{ .mod4 = true },
+            .action = .{ .move_window_between_stacks = .prev },
+        },
+        .{
+            .key = "bracketright",
+            .modifiers = .{ .mod4 = true },
+            .action = .{ .move_window_between_stacks = .next },
+        },
+
+        // Focus previous/next window in stack
+        .{
+            .key = "comma",
+            .modifiers = .{ .mod4 = true },
+            .action = .{ .focus_window_in_stack = .prev },
+        },
+        .{
+            .key = "period",
+            .modifiers = .{ .mod4 = true },
+            .action = .{ .focus_window_in_stack = .next },
+        },
+
+        // Move window to previous/next position in stack
+        .{
+            .key = "comma",
+            .modifiers = .{ .mod4 = true, .shift = true },
+            .action = .{ .move_window_in_stack = .prev },
+        },
+        .{
+            .key = "period",
+            .modifiers = .{ .mod4 = true, .shift = true },
+            .action = .{ .move_window_in_stack = .next },
+        },
+
+        // Focus workspace with the given number
+        .{ .key = "1", .modifiers = .{ .mod4 = true }, .action = .{ .focus_workspace_number = 1 } },
+        .{ .key = "2", .modifiers = .{ .mod4 = true }, .action = .{ .focus_workspace_number = 2 } },
+        .{ .key = "3", .modifiers = .{ .mod4 = true }, .action = .{ .focus_workspace_number = 3 } },
+        .{ .key = "4", .modifiers = .{ .mod4 = true }, .action = .{ .focus_workspace_number = 4 } },
+        .{ .key = "5", .modifiers = .{ .mod4 = true }, .action = .{ .focus_workspace_number = 5 } },
+
+        // Move stack to workspace with the given number
+        .{ .key = "1", .modifiers = .{ .mod4 = true, .shift = true }, .action = .{ .move_stack_to_workspace_number = 1 } },
+        .{ .key = "2", .modifiers = .{ .mod4 = true, .shift = true }, .action = .{ .move_stack_to_workspace_number = 2 } },
+        .{ .key = "3", .modifiers = .{ .mod4 = true, .shift = true }, .action = .{ .move_stack_to_workspace_number = 3 } },
+        .{ .key = "4", .modifiers = .{ .mod4 = true, .shift = true }, .action = .{ .move_stack_to_workspace_number = 4 } },
+        .{ .key = "5", .modifiers = .{ .mod4 = true, .shift = true }, .action = .{ .move_stack_to_workspace_number = 5 } },
+
+        // Focus output in the given direction
+        .{
+            .key = "h",
+            .modifiers = .{ .mod4 = true },
+            .action = .{ .focus_output = .left },
+        },
+        .{
+            .key = "l",
+            .modifiers = .{ .mod4 = true },
+            .action = .{ .focus_output = .right },
+        },
+        .{
+            .key = "k",
+            .modifiers = .{ .mod4 = true },
+            .action = .{ .focus_output = .up },
+        },
+        .{
+            .key = "j",
+            .modifiers = .{ .mod4 = true },
+            .action = .{ .focus_output = .down },
+        },
+
+        // Move the focused stack to output in the given direction
+        .{
+            .key = "h",
+            .modifiers = .{ .mod4 = true, .shift = true },
+            .action = .{ .move_stack_to_output = .left },
+        },
+        .{
+            .key = "l",
+            .modifiers = .{ .mod4 = true, .shift = true },
+            .action = .{ .move_stack_to_output = .right },
+        },
+        .{
+            .key = "k",
+            .modifiers = .{ .mod4 = true, .shift = true },
+            .action = .{ .move_stack_to_output = .up },
+        },
+        .{
+            .key = "j",
+            .modifiers = .{ .mod4 = true, .shift = true },
+            .action = .{ .move_stack_to_output = .down },
+        },
+
+        // Launch Fuzzel with Super + Space
+        .{
+            .key = "space",
+            .modifiers = .{ .mod4 = true },
+            .action = .{ .spawn = .{ "fuzzel" } },
+        },
+        .{
+            .key = "m",
+            .modifiers = .{ .mod4 = true },
+            .action = .{ .spawn = .{ "/home/eman/.config/fuzzel/fuzzel-powermenu.sh" } },
+        },
+
+        // Launch terminal with Super + Return
+        .{
+            .key = "Return",
+            .modifiers = .{ .mod4 = true },
+            .action = .{ .spawn = .{ "kitty" } },
+        },
+    },
+
+    .pointer_bindings = .{
+        .{ .button = .left, .modifiers = .{ .mod4 = true }, .action = .move_window },
+        .{ .button = .right, .modifiers = .{ .mod4 = true }, .action = .resize_window },
+    },
+
+    .window_rules = .{},
+}
+
