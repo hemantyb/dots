@@ -2,13 +2,14 @@
   border: none;
   border-radius: 0;
   font-family: "JetBrainsMono Nerd Font";
-  font-size: 13px;
+  font-weight: bold;
+  font-size: 12px;
   min-height: 0;
-	padding: 1px;
 }
 
 window#waybar {
-  background-color: rgba(0, 0, 0, 0.1);
+  background: rgba(21, 18, 27, 0);
+  color: #cdd6f4;
 }
 
 #cpu,
@@ -16,57 +17,78 @@ window#waybar {
 #battery,
 #pulseaudio,
 #network,
+#workspaces,
+#clock,
 #backlight {
-  padding: 3px 5px;
-  margin: 4px 4px;
-  border-top: 2px solid #181825;
+  background: #1e1e2e;
+  opacity: 0.7;
+  padding: 0px 10px;
+  margin: 0px 0px;
+  margin-top: 4px;
+  margin-bottom: 2px;
+  border: 1px solid #181825;
 }
 
-#workspaces button.active {
-  color: #f5c2e7;
-}
-
-#workspaces button:hover {
-  color: #f9e2af;
+#backlight {
+  border-radius: 10px 0px 0px 10px;
 }
 
 #clock {
-  color: #f9e2af;
+  color: #fab387;
+  border-radius: 10px;
 }
 
-#cpu {
-  color: #a6e3a1;
+#workspaces {
+  border-radius: 10px;
+  margin-left: 10px;
+  padding: 0px 5px;
 }
 
-#memory {
-  color: #eba0ac;
+#workspaces button {
+  padding: 0px 5px;
+  margin: 0px;
+  background: transparent;
+  color: #cdd6f4;
 }
 
 #network {
-  color: #89dceb;
+  color: #f9e2af;
+  border-radius: 10px 0px 0px 10px;
+  border-left: 0px;
+  border-right: 0px;
 }
 
-#battery {
-  color: #f5c2e7;
-}
-
-#battery.charging,
-#battery.plugged {
-  color: #a6e3a1;
-}
-
-#battery.critical {
-  color: #f38ba8;
-}
-
-#backlight {
-  color: #fab387;
+#cpu {
+  color: #f9e2af;
+  border-radius: 10px 0px 0px 10px;
+  border-left: 0px;
+  border-right: 0px;
 }
 
 #pulseaudio {
-  color: #b4befe;
+  color: #89b4fa;
+  border-left: 0px;
+  border-right: 0px;
+  margin-right: 10px;
+  border-radius: 0px 10px 10px 0px;
 }
 
-#pulseaudio.muted {
-  color: #6c7086;
+#memory {
+  color: #a6e3a1;
+  border-radius: 0 10px 10px 0;
+  margin-right: 10px;
+  border-left: 0px;
+}
+
+#battery {
+  color: #a6e3a1;
+  border-radius: 0 10px 10px 0;
+  margin-right: 10px;
+  border-left: 0px;
+}
+#battery.warning {
+  color: #ffa500;
+}
+#battery.critical {
+  color: #f00;
 }
