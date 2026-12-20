@@ -67,15 +67,6 @@ window-rule {
         blur true
     }
 }
-layer-rule {
-    match namespace="^waybar$"
-    opacity 0.9
-    background-effect {
-        blur true
-        xray true
-        noise 0.02
-    }
-}
 recent-windows {
     highlight {
         corner-radius 0
