@@ -7,7 +7,7 @@ SELECTION=$(echo -e " Lock\n Log Out\n Suspend\n Reboot\n Shutdown" | fuzzel \
   --width=15 \
   --lines=5 \
   --placeholder="System actions..." \
-  --selection-radius=5)
+  --selection-radius=3)
 
 case "$SELECTION" in
     *Lock)
