@@ -36,7 +36,7 @@
 
     .spawn_at_startup = .{
         .{ "waybar" },
-        .{ "swaybg", "-i", "/home/eman/wallpapers/wallpaper.jpg", "-m", "fill" },
+        .{ "swaybg", "-i", "/home/eman/dots/wallpaper.jpg", "-m", "fill" },
     },
 
 
