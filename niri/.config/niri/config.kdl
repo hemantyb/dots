@@ -28,8 +28,8 @@ layout {
     }
     border {
         width 2
-        active-color "#9094c9ff"
-        inactive-color "#505050"
+        active-color "#515561ff"
+        inactive-color "#141518"
         urgent-color "#9b0000"
     }
     shadow {
@@ -41,7 +41,7 @@ layout {
     }
 }
 spawn-at-startup "waybar"
-spawn-sh-at-startup "swaybg -i ~/wallpapers/wallpaper.jpg"
+spawn-sh-at-startup "swaybg -i /home/eman/dots/wallpaper.jpg"
 spawn-sh-at-startup "wlsunset -S 06:00 -s 17:00 -T 6500 -t 4000"
 spawn-sh-at-startup "swayidle -w timeout 300 'swaylock -f' timeout 600 'mmsg dispatch sleep_monitor all' resume 'mmsg dispatch wakeup_monitor all' before-sleep 'swaylock -f'"
 
