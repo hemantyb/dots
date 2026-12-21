@@ -1,23 +1,7 @@
-/* =========================================================
- * mangobar style (only modules/properties this bar supports)
- *
- * Modules: bar / tags / layout / title / overview /
- *          clock / cpu / mem / brightness / volume /
- *          network / keymode / keyboardlayout / tray / custom-<name>
- * Tag states: tags.active / tags.occupied / tags.urgent / tags.empty
- * Network states: network.connected / network.disconnected /
- *                 network.wifi / network.ethernet
- * Properties: color / background / padding / margin / border-radius /
- *             min-width / font-family / font-size / font-weight
- * ========================================================= */
-
-/* ==================== Font ==================== */
-/* font-family / font-size / font-weight.
- * The config.jsonc "font" value is the fallback when CSS sets no font. */
 * {
     font-family: "JetBrainsMono Nerd Font";
-    font-size: 13px;
     font-weight: bold;
+    font-size: 12px;
 }
 
 * {
