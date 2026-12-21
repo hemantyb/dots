@@ -5,7 +5,7 @@
         // Gap between stacks along the scrolling direction
         .scrolling = 9,
         // Gap between stacks and output edges
-        .margin = 9,
+        .margin = 6,
     },
 
     .border = .{
