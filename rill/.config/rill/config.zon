@@ -10,8 +10,8 @@
 
     .border = .{
         .width = 2,
-        .focused_color = .{ .r = 140, .g = 77, .b = 169, .a = 1.0 },
-        .unfocused_color = .{ .r = 160, .g = 160, .b = 160, .a = 1.0 },
+        .focused_color = .{ .r = 144, .g = 148, .b = 201, .a = 1.0 },
+        .unfocused_color = .{ .r = 90, .g = 90, .b = 90, .a = 1.0 },
     },
 
     // Duration of animations, in milliseconds
